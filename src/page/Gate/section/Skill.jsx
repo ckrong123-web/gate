@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,29 +20,51 @@ const Skill = forwardRef((props, ref) => {
     const steps = props.data.length - 1; // 예: 5
     const stepDeg = 10; // 단계별 회전각
 
-    ScrollTrigger.create({
-      trigger: wrapRef.current,
-      start: "top top",
-      end: "bottom-=10% bottom",
-      onUpdate: (self) => {
-        const progress = self.progress;
-        const currentStep = Math.floor(progress * steps);
-        gsap.to(listRef.current, {
-          rotate: -stepDeg * currentStep,
-          duration: 0.4,
-        });
-
-        setActive(currentStep);
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        reduce: "(prefers-reduced-motion: reduce)",
+        normal: "(prefers-reduced-motion: no-preference)",
       },
-    });
+      (context) => {
+        const { reduce } = context.conditions;
+
+        ScrollTrigger.create({
+          trigger: wrapRef.current,
+          start: "top top",
+          end: "bottom-=10% bottom",
+          onUpdate: (self) => {
+            const progress = self.progress;
+            const currentStep = Math.floor(progress * steps);
+            gsap.to(listRef.current, {
+              rotate: -stepDeg * currentStep,
+              duration: reduce ? 0 : 0.4,
+            });
+
+            setActive(currentStep);
+          },
+        });
+      },
+    );
+
+    return () => mm.revert();
   });
 
   return (
-    <section className={cn("skill", props.className)} ref={ref}>
+    <section
+      className={cn("skill", props.className)}
+      ref={ref}
+      aria-labelledby="skill-title"
+    >
+      <h2 id="skill-title" className="hidden">
+        Skill
+      </h2>
       <div className="skill__wrap" ref={wrapRef}>
         <div className="skill__sticky">
           <div className="skill-list">
-            <strong className="skill-list__tit">Skill</strong>
+            <strong className="skill-list__tit" aria-hidden="true">
+              Skill
+            </strong>
             <ul className="skill-list__list" ref={listRef}>
               {props.data.map((item, num) => {
                 return (

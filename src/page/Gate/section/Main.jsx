@@ -8,7 +8,11 @@ const Main = forwardRef((props, ref) => {
   const thisYear = date.getFullYear();
 
   return (
-    <section className={cn("main", props.className)} ref={ref}>
+    <section
+      className={cn("main", props.className)}
+      ref={ref}
+      aria-labelledby="main-title"
+    >
       <div className="main__wrap">
         <div className="main__cont">
           <div className="main__top">
@@ -18,7 +22,7 @@ const Main = forwardRef((props, ref) => {
             </span>
           </div>
           <div className="main__tit">
-            <h2 className="main-tit">
+            <h2 className="main-tit" id="main-title">
               P<span className="main-tit--o">o</span>rt
               <span className="main-tit--f">f</span>olio
             </h2>

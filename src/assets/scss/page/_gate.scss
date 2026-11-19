@@ -1034,6 +1034,9 @@
     background-color: #ffffff;
     z-index: 1;
     transform: translateY(1px);
+    &:focus-visible {
+      outline-color: $color-dark-1;
+    }
   }
   &__button-ico {
     width: 2rem;

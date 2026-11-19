@@ -1,3 +1,22 @@
+@use "@style/abstracts/variables" as *;
+
+// 키보드 포커스
+:focus-visible {
+  outline: 2px solid $color-point-1;
+  outline-offset: 2px;
+}
+
+// 모션 최소화
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .icon {
   display: block;
   width: 100%;

@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useId } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import cn from "classnames";
 import { Link } from "react-router-dom";
@@ -9,9 +9,11 @@ export default function Header({
   data,
   activeIndex,
   clickEvt,
+  pressedIndex,
   scrollHeader,
   className,
 }) {
+  const menuId = useId();
   const itemRefs = useRef([]);
   const lineRef = useRef();
 
@@ -48,8 +50,9 @@ export default function Header({
           <AnimatePresence>
             {(!isMobile || open) && (
               <motion.ul
+                id={menuId}
                 className={cn("header-list", {
-                  "header-list--open": isMobile & open,
+                  "header-list--open": isMobile && open,
                 })}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -67,8 +70,19 @@ export default function Header({
                       }}
                     >
                       <button
+                        type="button"
                         className="header-list__btn"
-                        onClick={() => clickEvt(index)}
+                        {...(typeof pressedIndex === "number" && {
+                          "aria-pressed": pressedIndex === index,
+                        })}
+                        {...(scrollHeader &&
+                          activeIndex === index && {
+                            "aria-current": "true",
+                          })}
+                        onClick={() => {
+                          clickEvt?.(index);
+                          setOpen(false);
+                        }}
                       >
                         {item.txt}
                       </button>
@@ -87,6 +101,9 @@ export default function Header({
           )}
           {isMobile && (
             <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={open ? menuId : undefined}
               className={cn("header-list__hamburger", {
                 "header-list__hamburger--open": open,
               })}

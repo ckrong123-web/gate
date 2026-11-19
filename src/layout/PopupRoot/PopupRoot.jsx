@@ -13,6 +13,17 @@ export default function PopupRoot() {
       : (document.body.style.overflow = "unset");
   }, [popupList]);
 
+  useEffect(() => {
+    const wrapper = document.querySelector(".wrapper");
+    if (!wrapper) return;
+
+    popupList.length > 0
+      ? wrapper.setAttribute("inert", "")
+      : wrapper.removeAttribute("inert");
+
+    return () => wrapper.removeAttribute("inert");
+  }, [popupList]);
+
   return (
     <div
       className={cn("pop", {

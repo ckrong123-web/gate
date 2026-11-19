@@ -6,20 +6,32 @@ import "swiper/css";
 import cn from "classnames";
 import { ArrowIco } from "@/icon";
 
+import { useMediaQuery } from "react-responsive";
 import useDeviceBreakpoint from "@/hook/useDeviceBreakpoint";
 
 import { Card } from "@/component";
 
 const Work = forwardRef((props, ref) => {
   const { isPc } = useDeviceBreakpoint();
+  const isReduceMotion = useMediaQuery({
+    query: "(prefers-reduced-motion: reduce)",
+  });
   return (
-    <section className={cn("work", props.className)} ref={ref}>
+    <section
+      className={cn("work", props.className)}
+      ref={ref}
+      aria-labelledby="work-title"
+    >
       <div className="work__wrap">
+        <h2 id="work-title" className="hidden">
+          Works
+        </h2>
         <Swiper
           className="work-slide"
           slidesPerView={"auto"}
           spaceBetween={40}
           direction={"horizontal"}
+          {...(isReduceMotion && { speed: 0 })}
           mousewheel={isPc && { sensitivity: 3, releaseOnEdges: true }}
           modules={isPc && [Mousewheel]}
         >

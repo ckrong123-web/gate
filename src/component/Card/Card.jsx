@@ -1,6 +1,5 @@
 import { SparkleIco, ArrowIco, PlusIco } from "@/icon";
 import cn from "classnames";
-import { span } from "motion/react-client";
 
 export default function Card({
   className,
@@ -18,7 +17,13 @@ export default function Card({
 }) {
   const ImgCont = (
     <>
-      <img src={img} alt={`${tit} 이미지`} className="card__img" />
+      <img
+        src={img}
+        alt={`${tit} 이미지`}
+        className="card__img"
+        loading="lazy"
+        decoding="async"
+      />
 
       {!isClose && !isInternal && href && (
         <span className="card__arrow">
@@ -54,8 +59,14 @@ export default function Card({
         </div>
         <div className="card__img-box">
           {href ? (
-            <a href={href} target="_blank">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${tit} 사이트 바로가기 (새 창 열림)`}
+            >
               {ImgCont}
+              <span className="hidden">새 창 열림</span>
             </a>
           ) : onClick ? (
             <button

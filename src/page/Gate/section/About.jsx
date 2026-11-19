@@ -7,10 +7,17 @@ import Round from "@/assets/img/roundTxt.svg?react";
 
 const About = forwardRef((props, ref) => {
   return (
-    <section className={cn("about", props.className)} ref={ref}>
+    <section
+      className={cn("about", props.className)}
+      ref={ref}
+      aria-labelledby="about-title"
+    >
+      <h2 id="about-title" className="hidden">
+        About
+      </h2>
       <div className="about__wrap">
         <span className="about__line">
-          <Line style={{ color: "0980e3" }} />
+          <Line style={{ color: "#0980e3" }} />
         </span>
         <div className="about__cont">
           <div className="about-top">
@@ -19,7 +26,7 @@ const About = forwardRef((props, ref) => {
                 <SparkleIco className="about-top__ico" />
                 <Round
                   className="about-top__round"
-                  style={{ color: "0980e3" }}
+                  style={{ color: "#0980e3" }}
                 />
               </span>
               <div className="about-top__info">
@@ -30,14 +37,15 @@ const About = forwardRef((props, ref) => {
                 </span>
                 <span className="about-namesub">
                   <span className="about-namesub__txt">김예빈</span>
-                  <span className="about-namesub__txt">1999.05.06</span>
+                  <span className="about-namesub__txt">1999.05</span>
                 </span>
               </div>
             </div>
             <div className="about-top__right">
-              <span className="about-top__contact">010.9732.3205</span>
+              <span className="about-top__contact">
+                <a href="tel:01097323205">010.9732.3205</a>
+              </span>
               <span className="about-top__contact">ckrong123@naver.com</span>
-              <span className="about-top__contact">Kakao ID · Eorns99</span>
             </div>
           </div>
           <div className="about-bottom">
@@ -49,7 +57,7 @@ const About = forwardRef((props, ref) => {
                   })}
                   key={num}
                 >
-                  <strong className="about-group__tit">{item.tit}</strong>
+                  <h3 className="about-group__tit">{item.tit}</h3>
                   <ul className="about-group__list">
                     {item.child.map((childItem, childNum) => {
                       return (
