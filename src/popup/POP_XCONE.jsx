@@ -1,6 +1,6 @@
 import { LayerPopup } from "@/component";
 
-import Img01 from "@/assets/img/popup/xcone_001.jpg";
+import Img01 from "@/assets/img/popup/xcone_001.webp";
 
 export default function POP_XCONE() {
   return (
@@ -11,7 +11,7 @@ export default function POP_XCONE() {
       <br />
       UI/UX 디자인, 퍼블리싱 단독 수행
       <br />
-      <img src={Img01} alt="최종 채택 메인 시안" />
+      <img src={Img01} alt="XCONE 최종 채택 메인 시안" />
     </LayerPopup>
   );
 }

@@ -1,6 +1,6 @@
 import { LayerPopup } from "@/component";
 
-import Img01 from "@/assets/img/popup/golp_001.jpg";
+import Img01 from "@/assets/img/popup/golp_001.webp";
 
 export default function POP_RICHGOLP() {
   return (
@@ -11,7 +11,7 @@ export default function POP_RICHGOLP() {
       <br />
       UI/UX 디자인, 퍼블리싱 단독 수행
       <br />
-      <img src={Img01} alt="최종 채택 메인 시안" />
+      <img src={Img01} alt="리치골프 아카데미 최종 채택 메인 시안" />
     </LayerPopup>
   );
 }

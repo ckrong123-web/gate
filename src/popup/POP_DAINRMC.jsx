@@ -1,7 +1,7 @@
 import { LayerPopup } from "@/component";
 
-import Img01 from "@/assets/img/popup/dainrmc_001.jpg";
-import Img02 from "@/assets/img/popup/dainrmc_002.jpg";
+import Img01 from "@/assets/img/popup/dainrmc_001.webp";
+import Img02 from "@/assets/img/popup/dainrmc_002.webp";
 
 export default function POP_DAINRMC() {
   return (
@@ -17,10 +17,10 @@ export default function POP_DAINRMC() {
       UI/UX 디자인, 퍼블리싱 단독 수행
       <br />
       <em>최종 채택 메인 시안</em>
-      <img src={Img01} alt="최종 채택 메인 시안" />
+      <img src={Img01} alt="다인 RMC 최종 채택 메인 시안" />
       <br />
       <em>서브 페이지 시안</em>
-      <img src={Img02} alt="서브 페이지 시안" />
+      <img src={Img02} alt="다인 RMC 서브 페이지 시안" />
     </LayerPopup>
   );
 }

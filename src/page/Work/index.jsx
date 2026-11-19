@@ -14,36 +14,36 @@ import {
   POP_DAINRMC,
 } from "@/popup";
 
-import Hansung from "@/assets/img/thumb_001.jpg";
-import SpeedFloor from "@/assets/img/thumb_002.jpg";
-import Xcone from "@/assets/img/thumb_003.jpg";
-import Isd from "@/assets/img/thumb_004.jpg";
-import Arkworld from "@/assets/img/thumb_005.png";
-import Repai from "@/assets/img/thumb_006.jpg";
-import AliceCar from "@/assets/img/thumb_007.jpg";
-import AliceCamping from "@/assets/img/thumb_008.jpg";
-import Thelogy from "@/assets/img/thumb_009.jpg";
-import RichGolp from "@/assets/img/thumb_010.jpg";
-import DainRmc from "@/assets/img/thumb_011.jpg";
-import Sodam from "@/assets/img/thumb_012.jpg";
-import NowEat from "@/assets/img/thumb_013.png";
-import KRating from "@/assets/img/thumb_014.png";
-import Posco from "@/assets/img/thumb_016.jpg";
-import Suseok from "@/assets/img/thumb_015.png";
-import DongaSocio from "@/assets/img/thumb_017.jpg";
-import Chammed from "@/assets/img/thumb_018.jpg";
-import JB from "@/assets/img/thumb_019.png";
-import DongaHr from "@/assets/img/thumb_020.png";
-import Mirae from "@/assets/img/thumb_021.png";
-import BGSS from "@/assets/img/thumb_022.png";
-import Lotte from "@/assets/img/thumb_023.png";
-import Yonsei from "@/assets/img/thumb_024.png";
-import ReactGuide from "@/assets/img/thumb_025.png";
-import Ibk from "@/assets/img/thumb_026.png";
-import Bccard from "@/assets/img/thumb_027.png";
-import Skb from "@/assets/img/thumb_028.jpg";
-import Decimone from "@/assets/img/thumb_029.png";
-import Claude from "@/assets/img/thumb_030.jpg";
+import Hansung from "@/assets/img/thumb_001.webp";
+import SpeedFloor from "@/assets/img/thumb_002.webp";
+import Xcone from "@/assets/img/thumb_003.webp";
+import Isd from "@/assets/img/thumb_004.webp";
+import Arkworld from "@/assets/img/thumb_005.webp";
+import Repai from "@/assets/img/thumb_006.webp";
+import AliceCar from "@/assets/img/thumb_007.webp";
+import AliceCamping from "@/assets/img/thumb_008.webp";
+import Thelogy from "@/assets/img/thumb_009.webp";
+import RichGolp from "@/assets/img/thumb_010.webp";
+import DainRmc from "@/assets/img/thumb_011.webp";
+import Sodam from "@/assets/img/thumb_012.webp";
+import NowEat from "@/assets/img/thumb_013.webp";
+import KRating from "@/assets/img/thumb_014.webp";
+import Posco from "@/assets/img/thumb_016.webp";
+import Suseok from "@/assets/img/thumb_015.webp";
+import DongaSocio from "@/assets/img/thumb_017.webp";
+import Chammed from "@/assets/img/thumb_018.webp";
+import JB from "@/assets/img/thumb_019.webp";
+import DongaHr from "@/assets/img/thumb_020.webp";
+import Mirae from "@/assets/img/thumb_021.webp";
+import BGSS from "@/assets/img/thumb_022.webp";
+import Lotte from "@/assets/img/thumb_023.webp";
+import Yonsei from "@/assets/img/thumb_024.webp";
+import ReactGuide from "@/assets/img/thumb_025.webp";
+import Ibk from "@/assets/img/thumb_026.webp";
+import Bccard from "@/assets/img/thumb_027.webp";
+import Skb from "@/assets/img/thumb_028.webp";
+import Decimone from "@/assets/img/thumb_029.webp";
+import Claude from "@/assets/img/thumb_030.webp";
 
 // 헤더 리스트
 const headerData = [
@@ -357,18 +357,9 @@ const workData = [
     percent: "100%",
     type: [2, 3],
   },
-  // {
-  //   tit: "프로젝트1",
-  //   tag: "Web",
-  //   year: "2024",
-  //   img: "https://images.unsplash.com/photo-1762361962969-9e1484e8c8b5?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  //   desc: "프로젝트 설명 설명 ",
-  //   type: 3,
-  //   href: "#",
-  // },
 ];
 
-export default function index() {
+export default function WorkPage() {
   const [filter, setFilter] = useState(0);
 
   const clickHeader = (index) => {
@@ -378,50 +369,48 @@ export default function index() {
 
   return (
     <>
-      <div className="wrapper">
-        <div className="container">
-          <Header
-            data={headerData}
-            className="header-work"
-            clickEvt={clickHeader}
-          />
-          <div className="workpage">
-            <ul className="workpage__list">
-              {workData.map((item, num) => {
-                if (filter !== 0 && !item.type.includes(filter)) return null;
+      <Header
+        data={headerData}
+        className="header-work"
+        clickEvt={clickHeader}
+        pressedIndex={filter}
+      />
+      <div className="workpage">
+        <h2 className="hidden">Works</h2>
+        <ul className="workpage__list">
+          {workData.map((item, num) => {
+            if (filter !== 0 && !item.type.includes(filter)) return null;
 
-                return (
-                  <li className="workpage__item" key={num}>
-                    <Card
-                      className="workpage__card"
-                      num={workData.length - num}
-                      tit={item.tit}
-                      tag={item.tag}
-                      year={item.year}
-                      img={item.img}
-                      href={item.href ? item.href : false}
-                      {...(item.href ||
-                      (!item.onClick && !item.href && !item.openId)
-                        ? {}
-                        : {
-                            onClick: () => {
-                              item.openId && onOpen(item.openId);
-                              item.onClick && item.onClick();
-                            },
-                          })}
-                      isClose={item.isClose}
-                      isInternal={item.isInternal}
-                      percent={item.percent}
-                      isSubPage
-                    >
-                      {item.desc}
-                    </Card>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
+            return (
+              <li className="workpage__item" key={item.tit}>
+                <Card
+                  className="workpage__card"
+                  num={workData.length - num}
+                  tit={item.tit}
+                  tag={item.tag}
+                  year={item.year}
+                  img={item.img}
+                  href={item.href ? item.href : false}
+                  {...(item.href ||
+                  (!item.onClick && !item.href && !item.openId)
+                    ? {}
+                    : {
+                        onClick: () => {
+                          item.openId && onOpen(item.openId);
+                          item.onClick && item.onClick();
+                        },
+                      })}
+                  isClose={item.isClose}
+                  isInternal={item.isInternal}
+                  percent={item.percent}
+                  isSubPage
+                >
+                  {item.desc}
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
       </div>
       <POP_HANSUNG />
       <POP_SPEEDFLOOR />
