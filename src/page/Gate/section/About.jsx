@@ -49,7 +49,12 @@ const About = forwardRef((props, ref) => {
             </div>
           </div>
           <p className="about-intro">
-            다양한 경험과 유연한 소통으로 시너지를 만드는 퍼블리셔입니다.
+            <span className="about-intro__txt">
+              다양한 경험과 유연한 소통으로{" "}
+              <em className="about-intro__point">시너지를 만드는 퍼블리셔</em>{" "}
+              김예빈입니다.
+            </span>
+            <SparkleIco className="about-intro__ico" />
           </p>
           <div className="about-bottom">
             {props.data.map((item, num) => {

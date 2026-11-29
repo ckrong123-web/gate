@@ -523,13 +523,49 @@
 }
 
 .about-intro {
-  padding: 4rem 0 0;
-  line-height: 3rem;
-  word-break: keep-all;
-  @include mix.kr-20($weight: 500);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 6rem 0 0;
+
+  &__ico {
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: -0.6rem;
+  }
+
+  &__txt {
+    font-weight: 500;
+    font-size: 2.4rem;
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+    color: $color-dark-1;
+    word-break: keep-all;
+  }
+
+  &__point {
+    font-style: normal;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: $color-point-1;
+    background: linear-gradient(
+      transparent 62%,
+      rgba($color-point-1, 0.14) 62%
+    );
+  }
+
   @include mix.respond-to("mobile") {
-    padding: 2.4rem 0 0;
-    line-height: 2.4rem;
+    padding: 4rem 0 0;
+
+    &__ico {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-top: -0.4rem;
+    }
+    &__txt {
+      font-size: 1.8rem;
+    }
   }
 }
 
