@@ -40,9 +40,9 @@ const aboutData = [
     tit: "EXPERIENCE",
     child: [
       {
-        year: "2020.05 ~ 2020.11",
-        txt: "SN그래픽스 | 사원",
-        subTxt: "Editorial Design",
+        year: "2022.08 ~ 2026.10",
+        txt: "프레임아웃 | 선임",
+        subTxt: "UX Design Office Publishing Part",
       },
       {
         year: "2021.10 ~ 2022.08",
@@ -50,9 +50,9 @@ const aboutData = [
         subTxt: "Web Design & Publishing",
       },
       {
-        year: "2022.08 ~ now",
-        txt: "프레임아웃 | 주임",
-        subTxt: "UX Design Office Publishing Part",
+        year: "2020.05 ~ 2020.11",
+        txt: "SN그래픽스 | 사원",
+        subTxt: "Editorial Design",
       },
     ],
     during: true,
@@ -61,19 +61,9 @@ const aboutData = [
     tit: "AWARD-WINNING PROJECTS",
     child: [
       {
-        year: "2023",
-        txt: "KRating",
-        subTxt: "금융연계서비스분야 대상",
-      },
-      {
-        year: "2024",
-        txt: "수석문화재단",
-        subTxt: "사회공헌분야 대상",
-      },
-      {
-        year: "2024",
-        txt: "동아쏘시오홀딩스",
-        subTxt: "중견기업-제조분야 최우수상",
+        year: "2025",
+        txt: "롯데월드 어드벤처",
+        subTxt: "레저/스포츠분야 대상 | 문화/레포츠분야 대상",
       },
       {
         year: "2025",
@@ -81,9 +71,19 @@ const aboutData = [
         subTxt: "웹진분야 대상",
       },
       {
-        year: "2025",
-        txt: "롯데월드 어드벤처",
-        subTxt: "레저/스포츠분야 대상 | 문화/레포츠분야 대상",
+        year: "2024",
+        txt: "동아쏘시오홀딩스",
+        subTxt: "중견기업-제조분야 최우수상",
+      },
+      {
+        year: "2024",
+        txt: "수석문화재단",
+        subTxt: "사회공헌분야 대상",
+      },
+      {
+        year: "2023",
+        txt: "KRating",
+        subTxt: "금융연계서비스분야 대상",
       },
     ],
     colSpan: true,
