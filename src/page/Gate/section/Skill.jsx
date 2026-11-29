@@ -29,16 +29,23 @@ const Skill = forwardRef((props, ref) => {
       (context) => {
         const { reduce } = context.conditions;
 
+        let lastStep = -1;
+
         ScrollTrigger.create({
           trigger: wrapRef.current,
           start: "top top",
           end: "bottom-=10% bottom",
           onUpdate: (self) => {
-            const progress = self.progress;
-            const currentStep = Math.floor(progress * steps);
+            const currentStep = Math.floor(self.progress * steps);
+            // 단계가 바뀔 때만 트윈/상태 갱신 (스크롤마다 트윈이 쌓이는 문제 방지)
+            if (currentStep === lastStep) return;
+            lastStep = currentStep;
+
             gsap.to(listRef.current, {
               rotate: -stepDeg * currentStep,
               duration: reduce ? 0 : 0.4,
+              ease: "power2.out",
+              overwrite: true,
             });
 
             setActive(currentStep);
