@@ -371,6 +371,10 @@
         animation: draw 2.5s ease-in 0.5s forwards;
       }
     }
+    .about-intro__point {
+      background-size: 100% 100%;
+      transition: background-size 0.8s ease-out 0.4s;
+    }
   }
   @include mix.respond-to("mobile") {
     &__line {
@@ -553,6 +557,12 @@
       transparent 62%,
       rgba($color-point-1, 0.14) 62%
     );
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+
+    @media (prefers-reduced-motion: reduce) {
+      background-size: 100% 100%;
+    }
   }
 
   @include mix.respond-to("mobile") {
