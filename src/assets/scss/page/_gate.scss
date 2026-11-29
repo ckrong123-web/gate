@@ -916,24 +916,6 @@
   &__item {
     max-width: 72rem;
     height: auto;
-    &.swiper-slide-active .work-slide__card {
-      .card__tit,
-      .card__desc {
-        transition-delay: 0.3s;
-        opacity: 1;
-      }
-    }
-  }
-
-  &__card {
-    .card__tit {
-      transition: 0.45s ease-in;
-      opacity: 0;
-    }
-    .card__desc {
-      transition: 0.3s ease-in;
-      opacity: 0;
-    }
   }
 
   &__link {
