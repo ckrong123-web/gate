@@ -28,7 +28,7 @@ export default function Header({
     if (!isMobile) {
       setLineX(activeItem.offsetLeft);
     }
-  }, [activeIndex, isMobile, isTablet]);
+  }, [activeIndex, isMobile, isTablet, scrollHeader]);
 
   useEffect(() => {
     if (!isMobile) {
@@ -47,6 +47,20 @@ export default function Header({
           <Link to="/gate/">PORTFOLIO</Link>
         </h1>
         <div className="header__list">
+          {isMobile && (
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={open ? menuId : undefined}
+              className={cn("header-list__hamburger", {
+                "header-list__hamburger--open": open,
+              })}
+              onClick={() => toggleEvt()}
+            >
+              <span className="header-list__hamburger-line" />
+              <span className="hidden">메뉴</span>
+            </button>
+          )}
           <AnimatePresence>
             {(!isMobile || open) && (
               <motion.ul
@@ -98,20 +112,6 @@ export default function Header({
               style={{ left: `${lineX}px` }}
               ref={lineRef}
             />
-          )}
-          {isMobile && (
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={open ? menuId : undefined}
-              className={cn("header-list__hamburger", {
-                "header-list__hamburger--open": open,
-              })}
-              onClick={() => toggleEvt()}
-            >
-              <span className="header-list__hamburger-line" />
-              <span className="hidden">메뉴</span>
-            </button>
           )}
         </div>
       </div>

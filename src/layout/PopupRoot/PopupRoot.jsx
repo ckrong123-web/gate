@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import cn from "classnames";
-import { usePopupContext } from "@/context/PopupProvider";
+import { usePopupContext } from "@/context/PopupContext";
 
 export default function PopupRoot() {
   const { popupList } = usePopupContext();

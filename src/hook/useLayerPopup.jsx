@@ -1,4 +1,4 @@
-import { usePopupContext } from "@/context/PopupProvider";
+import { usePopupContext } from "@/context/PopupContext";
 
 export function useLayerPopup() {
   const { popupList, setPopupList } = usePopupContext();

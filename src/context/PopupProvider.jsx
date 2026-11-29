@@ -1,21 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
-
-const PopupContext = createContext({
-  popupList: [],
-  setPopupList: () => {},
-});
-
-export function usePopupContext() {
-  const context = useContext(PopupContext);
-  if (!context) {
-    throw new Error(
-      "usePopupContext must be used within an PopupContextProvider"
-    );
-  }
-  return context;
-}
+import React, { useState } from "react";
+import { PopupContext } from "@/context/PopupContext";
 
 export default function PopupProvider({ children }) {
   const [popupList, setPopupList] = useState([]);

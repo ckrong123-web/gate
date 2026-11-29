@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useId } from "react";
 import cn from "classnames";
 import { createPortal } from "react-dom";
-import { usePopupContext } from "@/context/PopupProvider";
+import { usePopupContext } from "@/context/PopupContext";
 import { useLayerPopup } from "@/hook/useLayerPopup";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CloseIco, ArrowIco } from "@/icon";
@@ -31,7 +31,7 @@ export default function LayerPopup({
     const inPopup = popupList.includes(id);
 
     setOpen(inPopup);
-  }, [popupList]);
+  }, [popupList, id]);
 
   useEffect(() => {
     if (!isOpen) return;
