@@ -1,17 +1,31 @@
 import { SparkleIco, ArrowIco, PlusIco } from "@/icon";
 import cn from "classnames";
 
+const renderPoint = (txt) =>
+  typeof txt === "string"
+    ? txt.split("단독 수행").flatMap((item, i, arr) =>
+        i < arr.length - 1
+          ? [
+              item,
+              <strong key={i} className="card__desc-point">
+                단독 수행
+              </strong>,
+            ]
+          : item,
+      )
+    : txt;
+
 export default function Card({
   className,
   num,
   tit,
   img,
   tag,
+  role,
   year,
   children,
   isClose,
   isInternal,
-  percent,
   onClick,
   href,
 }) {
@@ -85,15 +99,12 @@ export default function Card({
             <span className="card__tag">{tag}</span>
             {year && <span className="card__year">{year}</span>}
           </div>
-          <div className="card__desc">
-            {percent && (
-              <strong className="card__desc-item">
-                퍼블리싱 참여도 :{" "}
-                <em className="card__desc-percent">{percent}</em>
-              </strong>
-            )}
-            <p className="card__desc-item">{children}</p>
-          </div>
+          {role && <p className="card__role">{renderPoint(role)}</p>}
+          {children && (
+            <div className="card__desc">
+              <p className="card__desc-item">{renderPoint(children)}</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
