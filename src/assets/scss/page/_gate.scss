@@ -522,6 +522,17 @@
   }
 }
 
+.about-intro {
+  padding: 4rem 0 0;
+  line-height: 3rem;
+  word-break: keep-all;
+  @include mix.kr-20($weight: 500);
+  @include mix.respond-to("mobile") {
+    padding: 2.4rem 0 0;
+    line-height: 2.4rem;
+  }
+}
+
 .about-bottom {
   display: flex;
   flex-wrap: wrap;

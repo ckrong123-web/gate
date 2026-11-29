@@ -48,6 +48,9 @@ const About = forwardRef((props, ref) => {
               <span className="about-top__contact">ckrong123@naver.com</span>
             </div>
           </div>
+          <p className="about-intro">
+            다양한 경험과 유연한 소통으로 시너지를 만드는 퍼블리셔입니다.
+          </p>
           <div className="about-bottom">
             {props.data.map((item, num) => {
               return (
