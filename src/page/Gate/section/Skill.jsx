@@ -44,15 +44,6 @@ const Skill = forwardRef((props, ref) => {
           trigger: wrapRef.current,
           start: "top top",
           end: "bottom-=10% bottom",
-          // 중간에 멈추면 항목이 기울지 않게 가까운 칸에 맞춤
-          ...(isFollow && {
-            snap: {
-              snapTo: 1 / steps,
-              duration: { min: 0.2, max: 0.5 },
-              delay: 0.1,
-              ease: "power1.inOut",
-            },
-          }),
           onUpdate: (self) => {
             const position = self.progress * steps;
             if (isFollow) rotateTo(-stepDeg * position);
@@ -76,6 +67,16 @@ const Skill = forwardRef((props, ref) => {
             setActive(currentStep);
           },
         });
+
+        if (!isFollow) return;
+
+        // 멈추면 항목이 기울지 않게 원만 가까운 칸에 맞춤
+        // (페이지 스크롤은 움직이지 않아야 휴대폰 관성 스크롤이 끊기지 않음)
+        const settle = () => {
+          if (lastStep !== -1) rotateTo(-stepDeg * lastStep);
+        };
+        ScrollTrigger.addEventListener("scrollEnd", settle);
+        return () => ScrollTrigger.removeEventListener("scrollEnd", settle);
       },
     );
 
