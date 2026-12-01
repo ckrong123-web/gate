@@ -47,20 +47,45 @@ const Work = forwardRef((props, ref) => {
   // 섹션이 고정(sticky)된 동안 스크롤 진행도에 맞춰 Swiper 슬라이드를 넘김
   useGSAP(
     () => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          const swiper = swiperRef.current;
-          if (!swiper || swiper.destroyed) return;
-          // 스크롤 진행도에 맞춰 트랙을 연속 이동 (뚝뚝 끊기지 않게)
-          swiper.setTransition(0);
-          swiper.setTranslate(swiper.maxTranslate() * self.progress);
-          swiper.updateActiveIndex();
-          swiper.updateSlidesClasses();
+      const moveSlide = (progress) => {
+        const swiper = swiperRef.current;
+        if (!swiper || swiper.destroyed) return;
+        // 스크롤 진행도에 맞춰 트랙을 연속 이동 (뚝뚝 끊기지 않게)
+        swiper.setTransition(0);
+        swiper.setTranslate(swiper.maxTranslate() * progress);
+        swiper.updateActiveIndex();
+        swiper.updateSlidesClasses();
+      };
+
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          reduce: "(prefers-reduced-motion: reduce)",
+          normal: "(prefers-reduced-motion: no-preference)",
         },
-      });
+        (context) => {
+          const { reduce } = context.conditions;
+          // Skill처럼 스크롤을 살짝 늦게 따라가며 부드럽게 이동
+          const current = { progress: 0 };
+          const smoothTo =
+            !reduce &&
+            gsap.quickTo(current, "progress", {
+              duration: 0.3,
+              ease: "power2.out",
+              onUpdate: () => moveSlide(current.progress),
+            });
+
+          ScrollTrigger.create({
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            onUpdate: (self) =>
+              smoothTo ? smoothTo(self.progress) : moveSlide(self.progress),
+          });
+        },
+      );
+
+      return () => mm.revert();
     },
     { scope: sectionRef, dependencies: [steps] },
   );
