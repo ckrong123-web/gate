@@ -67,16 +67,6 @@ const Skill = forwardRef((props, ref) => {
             setActive(currentStep);
           },
         });
-
-        if (!isFollow) return;
-
-        // 멈추면 항목이 기울지 않게 원만 가까운 칸에 맞춤
-        // (페이지 스크롤은 움직이지 않아야 휴대폰 관성 스크롤이 끊기지 않음)
-        const settle = () => {
-          if (lastStep !== -1) rotateTo(-stepDeg * lastStep);
-        };
-        ScrollTrigger.addEventListener("scrollEnd", settle);
-        return () => ScrollTrigger.removeEventListener("scrollEnd", settle);
       },
     );
 
