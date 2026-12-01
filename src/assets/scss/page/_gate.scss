@@ -925,6 +925,9 @@
     }
   }
   @include mix.respond-to("mobile") {
+    // 모바일은 한 번에 크게 밀리므로 슬라이드 한 장당 스크롤 거리를 90vh로 늘림
+    height: calc(var(--vh, 1vh) * (100 + 90 * var(--work-steps, 5)));
+
     &__sticky {
       padding: 4rem 0;
     }
