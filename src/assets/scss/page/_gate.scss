@@ -373,7 +373,7 @@
     }
     .about-intro__point {
       background-size: 100% 100%;
-      transition: background-size 0.8s ease-out 0.4s;
+      transition: background-size 0.5s ease-out 0.1s;
     }
   }
   @include mix.respond-to("mobile") {
