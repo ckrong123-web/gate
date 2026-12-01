@@ -12,6 +12,12 @@ import {
   POP_ALICECAMPING,
   POP_RICHGOLP,
   POP_DAINRMC,
+  POP_BCCARD,
+  POP_LOTTE,
+  POP_YONSEI,
+  POP_DONGA,
+  POP_SUSEOK,
+  POP_POSCO,
 } from "@/popup";
 
 import Hansung from "@/assets/img/thumb_001.webp";
@@ -56,12 +62,73 @@ const headerData = [
 
 const workData = [
   {
-    tit: "AI 활용 스터디",
-    tag: "Study / Vibe coding",
-    img: Claude,
-    desc: "디자인 - stitch / 기디퍼 - Claude 활용",
-    href: "https://ckrong123-web.github.io/mywork/",
-    type: [1, 5],
+    tit: "비씨카드 법인",
+    tag: "Responsive Web",
+    role: "퍼블리싱",
+    year: "2025.12 ~ 2026.03",
+    img: Bccard,
+    desc: "법인카드 서비스 안내 웹사이트 / 306p 중 130p (M/M 46%) / 웹 접근성 품질인증 마크 획득",
+    openId: "pop_bccard",
+    type: [1, 2],
+  },
+  {
+    tit: "롯데월드 차세대",
+    tag: "Responsive Web / App",
+    role: "퍼블리싱",
+    year: "2024.11 ~ 2025.09",
+    img: Lotte,
+    desc: "다국어 프로젝트 / AWARD-WINNING - 레저/스포츠분야 대상 · 문화/레포츠분야 대상",
+    openId: "pop_lotte",
+    type: [1, 2],
+  },
+  {
+    tit: "연세소식",
+    tag: "Responsive Web",
+    role: "퍼블리싱 단독 수행",
+    year: "2024.09 ~ 11",
+    img: Yonsei,
+    desc: "AWARD-WINNING - 웹진분야 대상",
+    openId: "pop_yonsei",
+    type: [2],
+  },
+  {
+    tit: "동아쏘시오홀딩스",
+    tag: "Responsive Web",
+    role: "퍼블리싱",
+    year: "2023.10 ~ 2024.01",
+    img: DongaSocio,
+    desc: "기업 소개 웹 사이트 / AWARD-WINNING - 중견기업-제조분야 최우수상",
+    openId: "pop_donga",
+    type: [2],
+  },
+  {
+    tit: "수석문화재단",
+    tag: "Responsive Web",
+    role: "퍼블리싱 단독 수행",
+    year: "2023.10 ~ 2024.01",
+    img: Suseok,
+    desc: "재단 소개 웹 사이트 / AWARD-WINNING - 사회공헌분야 대상",
+    openId: "pop_suseok",
+    type: [2],
+  },
+  {
+    tit: "포스코FLOW 스마트물류전문포털",
+    tag: "PC",
+    role: "퍼블리싱",
+    year: "2023.03 ~ 08",
+    img: Posco,
+    desc: "IBSheet 사용(그리드 시스템) / 전체 212p 중 107p",
+    openId: "pop_posco",
+    type: [1],
+  },
+  {
+    tit: "한화시스템 ESG 대시보드",
+    tag: "Dashboard",
+    role: "퍼블리싱",
+    year: "2026.08 ~ 2026.10",
+    desc: "Vue 기반 대시보드 / AI 자동화 워크플로우 활용",
+    isInternal: true,
+    type: [1, 2],
   },
   {
     tit: "드시모네몰 리뉴얼 2차",
@@ -69,11 +136,11 @@ const workData = [
     role: "퍼블리싱",
     year: "2026.06 ~ 2026.07",
     img: Decimone,
-    desc: "VUE 및 Claude Code 환경",
+    desc: "Vue 및 Claude Code 환경",
     type: [1, 2],
   },
   {
-    tit: "skb 통합진단툴 UI/UX 개선 및 고도화",
+    tit: "SKB 통합진단툴 UI/UX 개선 및 고도화",
     tag: "Dashboard",
     role: "퍼블리싱",
     year: "2026.04 ~ 2026.05",
@@ -81,16 +148,6 @@ const workData = [
     desc: "React 기반 대시보드 화면 개발 / 차트 커스텀",
     isInternal: true,
     type: [1, 2],
-  },
-  {
-    tit: "비씨카드 법인",
-    tag: "Responsive Web",
-    role: "퍼블리싱",
-    year: "2025.12 ~ 2026.03",
-    img: Bccard,
-    desc: "법인카드 서비스 안내 웹사이트",
-    href: "https://corp.bccard.com/app/wisebiz/",
-    type: [1, 3],
   },
   {
     tit: "IBK 자동화 솔루션 개발",
@@ -103,40 +160,12 @@ const workData = [
     type: [1, 2],
   },
   {
-    tit: "롯데월드 차세대",
-    tag: "Responsive Web / App",
-    role: "퍼블리싱",
-    year: "2024.11 ~ 2025.09",
-    img: Lotte,
-    desc: "다국어프로젝트 / AWARD-WINNING - 레저/스포츠분야 대상 | 문화/레포츠분야 대상",
-    href: "https://www.lotteworld.com/",
-    type: [1, 2, 3],
-  },
-  {
-    tit: "연세소식",
-    tag: "Responsive Web",
-    role: "퍼블리싱 단독 수행",
-    year: "2024.09 ~ 11",
-    img: Yonsei,
-    desc: "AWARD-WINNING - 웹진분야 대상",
-    href: "https://news.yonsei.ac.kr/",
-    type: [2],
-  },
-  {
-    tit: "리액트 컴포넌트",
-    tag: "Study",
-    img: ReactGuide,
-    desc: "리액트(NEXT & TypeScript) 기반 컴포넌트 가이드",
-    href: "https://ckrong123-web.github.io/next-component/",
-    type: [4],
-  },
-  {
     tit: "밝은세상안과 리뉴얼",
     tag: "PC & MO",
     role: "퍼블리싱",
     year: "2024.07 ~ 09",
     img: BGSS,
-    desc: "다국어프로젝트",
+    desc: "다국어 프로젝트",
     href: "https://iloveeye.com/index.do",
     type: [1],
   },
@@ -146,7 +175,7 @@ const workData = [
     role: "퍼블리싱",
     year: "2024.04",
     img: Mirae,
-    desc: "교과서",
+    desc: "중고등 과학 가상실험 콘텐츠",
     href: "https://m.m-teacher.co.kr/pages/high/bbs/list.mrn/TBM-m5qjheyn-46G0J1g8Uj",
     type: [1],
   },
@@ -179,37 +208,7 @@ const workData = [
     type: [2],
   },
   {
-    tit: "동아 쏘시오홀딩스",
-    tag: "Responsive Web",
-    role: "퍼블리싱",
-    year: "2023.10 ~ 2024.01",
-    img: DongaSocio,
-    desc: "기업 소개 웹 사이트 / AWARD-WINNING - 중견기업-제조분야 최우수상",
-    href: "https://www.donga.co.kr/main/main?lang=ko",
-    type: [2],
-  },
-  {
-    tit: "수석문화재단",
-    tag: "Responsive Web",
-    role: "퍼블리싱 단독 수행",
-    year: "2023.10 ~ 2024.01",
-    img: Suseok,
-    desc: "재단 소개 웹 사이트 / AWARD-WINNING - 사회공헌분야 대상",
-    href: "https://foundation.donga.co.kr/main/main",
-    type: [2],
-  },
-  {
-    tit: "포스코FLOW 스마트 물류통합 플랫폼",
-    tag: "PC",
-    role: "퍼블리싱",
-    year: "2023.03 ~ 08",
-    img: Posco,
-    desc: "IBSheet 사용(그리드 시스템)",
-    href: "https://smartportal.poscoflow.com/cpc01p-web-portal/cpc01p0100.html",
-    type: [1],
-  },
-  {
-    tit: "케이레이팅",
+    tit: "KRating",
     tag: "PC & Mo / Web Accessibility Project",
     role: "퍼블리싱",
     year: "2022.11 ~ 12",
@@ -354,6 +353,22 @@ const workData = [
     openId: "pop_hansung",
     type: [2, 3],
   },
+  {
+    tit: "AI 활용 스터디",
+    tag: "Study / Vibe coding",
+    img: Claude,
+    desc: "디자인 - Stitch / 기획·퍼블리싱 - Claude 활용",
+    href: "https://ckrong123-web.github.io/mywork/",
+    type: [4],
+  },
+  {
+    tit: "리액트 컴포넌트",
+    tag: "Study",
+    img: ReactGuide,
+    desc: "리액트(Next.js & TypeScript) 기반 컴포넌트 가이드",
+    href: "https://ckrong123-web.github.io/next-component/",
+    type: [4],
+  },
 ];
 
 export default function WorkPage() {
@@ -418,6 +433,12 @@ export default function WorkPage() {
       <POP_ALICECAMPING />
       <POP_RICHGOLP />
       <POP_DAINRMC />
+      <POP_BCCARD />
+      <POP_LOTTE />
+      <POP_YONSEI />
+      <POP_DONGA />
+      <POP_SUSEOK />
+      <POP_POSCO />
     </>
   );
 }

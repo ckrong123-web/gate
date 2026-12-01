@@ -31,13 +31,15 @@ export default function Card({
 }) {
   const ImgCont = (
     <>
-      <img
-        src={img}
-        alt={`${tit} 이미지`}
-        className="card__img"
-        loading="lazy"
-        decoding="async"
-      />
+      {img && (
+        <img
+          src={img}
+          alt={`${tit} 이미지`}
+          className="card__img"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
 
       {!isClose && !isInternal && href && (
         <span className="card__arrow">
@@ -71,7 +73,11 @@ export default function Card({
             </span>
           </span>
         </div>
-        <div className="card__img-box">
+        <div
+          className={cn("card__img-box", {
+            "card__img-box--empty": !img,
+          })}
+        >
           {href ? (
             <a
               href={href}

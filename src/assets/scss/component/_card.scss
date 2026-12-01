@@ -65,6 +65,10 @@
         opacity: 1;
       }
     }
+    &--empty {
+      // 두 줄 제목이 이미지 영역에 겹치므로 밝은 배경 사용
+      background-color: $color-light-1;
+    }
   }
   &__img {
     width: 100%;

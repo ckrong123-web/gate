@@ -1,0 +1,224 @@
+// abstracts
+@use "@style/abstracts/variables" as *;
+@use "@style/abstracts/mixin" as mix;
+
+// 대표작 상세 팝업 본문
+.project {
+  color: $color-dark-1;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  strong {
+    font-weight: 700;
+  }
+  code {
+    font-family: Consolas, Menlo, monospace;
+  }
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.6rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid $color-dark-1;
+  }
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 1.6rem;
+    color: rgba($color: $color-dark-1, $alpha: 0.75);
+  }
+  &__meta-item {
+    & + & {
+      margin-left: 1rem;
+      padding-left: 1rem;
+      border-left: 1px solid rgba($color: $color-dark-1, $alpha: 0.3);
+    }
+  }
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  &__chip {
+    padding: 0.5rem 1rem;
+    border: 1px solid $color-dark-1;
+    border-radius: 3rem;
+    font-family: "Montserrat";
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  &__body {
+    display: flex;
+    align-items: flex-start;
+    gap: 3.2rem;
+    padding-top: 2.4rem;
+  }
+  &__side {
+    // 오른쪽 글을 내려도 화면 캡처와 수치는 위에 고정
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex-shrink: 0;
+    width: 40%;
+  }
+  &__cont {
+    flex: 1;
+    min-width: 0;
+  }
+  &__visual {
+    aspect-ratio: 16 / 10;
+    .project__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.6rem;
+    }
+    // 화면 두 장은 어긋나게 겹쳐 배치
+    &--overlap {
+      position: relative;
+      .project__img {
+        position: absolute;
+        width: 63%;
+        height: 63%;
+        &:first-child {
+          top: 0;
+          left: 0;
+        }
+        &:last-child {
+          right: 0;
+          bottom: 0;
+        }
+      }
+    }
+  }
+  // 왼쪽 문구가 잘리면 안 되는 화면
+  &__visual &__img--left {
+    object-position: left center;
+  }
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+  }
+  &__stat {
+    padding: 1.6rem;
+    border-radius: 1.6rem;
+    background-color: $color-light-1;
+  }
+  &__stat-tit,
+  &__stat-cont {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: rgba($color: $color-dark-1, $alpha: 0.65);
+  }
+  &__stat-tit {
+    margin-bottom: 0.4rem;
+  }
+  &__stat-value {
+    font-size: 2.2rem;
+    color: $color-dark-1;
+  }
+  &__awards {
+    margin-top: 1.6rem;
+  }
+  &__award {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  &__award-ico {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.5rem;
+    color: $color-point-1;
+  }
+  &__section {
+    & + & {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba($color: $color-dark-1, $alpha: 0.15);
+    }
+  }
+  &__label {
+    margin-bottom: 1rem;
+    font-family: "Montserrat";
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.14em;
+    color: $color-point-1;
+  }
+  &__subtit {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 1.9rem;
+  }
+  &__txt {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    & + & {
+      margin-top: 1rem;
+    }
+  }
+  &__item {
+    position: relative;
+    padding-left: 1.2rem;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.1rem;
+      left: 0;
+      width: 0.3rem;
+      height: 0.3rem;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+  }
+  @include mix.respond-to("mobile") {
+    &__meta {
+      font-size: 1.3rem;
+    }
+    &__chip {
+      font-size: 1.1rem;
+    }
+    &__body {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2.4rem;
+      padding-top: 1.6rem;
+    }
+    &__side {
+      position: static;
+      align-self: stretch;
+      width: 100%;
+    }
+    &__stats {
+      gap: 0.8rem;
+    }
+    &__stat {
+      padding: 1.2rem;
+    }
+    &__stat-tit,
+    &__stat-cont {
+      font-size: 1.2rem;
+    }
+    &__stat-value {
+      font-size: 1.8rem;
+    }
+    &__subtit {
+      font-size: 1.6rem;
+    }
+    &__txt,
+    &__item {
+      font-size: 1.4rem;
+    }
+  }
+}

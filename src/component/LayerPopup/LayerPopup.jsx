@@ -122,7 +122,9 @@ export default function LayerPopup({
                         }}
                       >
                         <CloseIco />
-                        <span className="hidden">닫기</span>
+                        <span className="hidden">
+                          {title ? `${title} 팝업 닫기` : "닫기"}
+                        </span>
                       </button>
                     </div>
                     <div
@@ -131,7 +133,11 @@ export default function LayerPopup({
                         img && !title && !children && `popup__body--onlyImg`,
                       )}
                     >
-                      <div className="popup__body-wrap">
+                      <div
+                        className="popup__body-wrap"
+                        // 키보드로 본문을 스크롤할 수 있게 포커스 허용
+                        tabIndex={0}
+                      >
                         {title && (
                           <h2 className="popup__title" id={titleId}>
                             {title}
@@ -158,7 +164,9 @@ export default function LayerPopup({
                           >
                             Go Site
                             <ArrowIco className="popup__link-ico" />
-                            <span className="hidden">새 창 열림</span>
+                            <span className="hidden">
+                              {title && `${title} 사이트 `}새 창 열림
+                            </span>
                           </a>
                         </div>
                       )}

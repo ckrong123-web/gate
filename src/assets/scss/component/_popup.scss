@@ -65,6 +65,10 @@
     flex-shrink: 1;
     min-height: 0;
     gap: 1.8rem;
+    // 본문 영역 밖으로 포커스 링이 잘리지 않게 안쪽에 표시
+    &:focus-visible {
+      outline-offset: -2px;
+    }
   }
   &__title {
     @include mix.kr-18($weight: 600);
@@ -88,6 +92,14 @@
     height: 1.4rem;
 
     transform: rotate(90deg);
+  }
+  // 대표작 상세(2단 구성)용
+  &--project {
+    .popup__wrap,
+    .popup__head,
+    .popup__body {
+      max-width: 120rem;
+    }
   }
   @include mix.respond-to("mobile") {
     &__head {

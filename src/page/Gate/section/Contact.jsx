@@ -61,6 +61,16 @@ const Contact = forwardRef((props, ref) => {
                 <span className="hidden">새 창 열림</span>
               </a>
             </li>
+            <li className="contact__item">
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={import.meta.env.BASE_URL + "kimyebin_portfolio.pdf"}
+              >
+                PDF 포트폴리오
+                <span className="hidden">새 창 열림</span>
+              </a>
+            </li>
           </ul>
           <span className="contact__copy">
             Copyright©{new Date().getFullYear()} kimyebin. All rights reserved.

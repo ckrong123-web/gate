@@ -1,6 +1,14 @@
 import { useRef, useEffect, useState } from "react";
 import { Header } from "@/component";
 import { Main, About, Skill, Work, Contact } from "./section";
+import {
+  POP_BCCARD,
+  POP_LOTTE,
+  POP_YONSEI,
+  POP_DONGA,
+  POP_SUSEOK,
+  POP_POSCO,
+} from "@/popup";
 
 // 이미지 리스트
 import LogoHtml from "@/assets/img/html5.svg";
@@ -14,6 +22,7 @@ import Suseok from "@/assets/img/thumb_015.webp";
 import DongaSocio from "@/assets/img/thumb_017.webp";
 import Yonsei from "@/assets/img/thumb_024.webp";
 import Lotte from "@/assets/img/thumb_023.webp";
+import Bccard from "@/assets/img/thumb_027.webp";
 
 // 헤더 리스트
 const headerData = [
@@ -31,8 +40,8 @@ const aboutData = [
     child: [
       { year: "2018.02", txt: "해송 고등학교 졸업" },
       { year: "2020.02", txt: "신안산 대학교 졸업" },
-      { year: "2020.03", txt: "GTQ 그래픽기술자격 1급 취득" },
-      { year: "2021.07", txt: "웹디자인개발기능사 취득" },
+      { year: "2020.02", txt: "GTQ 포토샵 1급 취득" },
+      { year: "2021.09", txt: "웹디자인기능사 취득" },
       { year: "2021.10", txt: "그린 컴퓨터 아카데미 디지털디자인 과정 수료" },
     ],
   },
@@ -42,7 +51,7 @@ const aboutData = [
       {
         year: "2022.08 ~ 2026.10",
         txt: "프레임아웃 | 선임",
-        subTxt: "UX Design Office Publishing Part",
+        subTxt: "UX Development Office Publishing Part",
       },
       {
         year: "2021.10 ~ 2022.08",
@@ -63,7 +72,7 @@ const aboutData = [
       {
         year: "2025",
         txt: "롯데월드 어드벤처",
-        subTxt: "레저/스포츠분야 대상 | 문화/레포츠분야 대상",
+        subTxt: "레저/스포츠분야 대상 · 문화/레포츠분야 대상",
       },
       {
         year: "2025",
@@ -121,39 +130,46 @@ const skillData = [
 
 const workData = [
   {
+    tit: "비씨카드 법인",
+    tag: "Responsive Web",
+    year: "2026",
+    img: Bccard,
+    openId: "pop_bccard",
+  },
+  {
     tit: "롯데월드 차세대",
     tag: "Responsive Web / App",
     year: "2025",
     img: Lotte,
-    href: "https://www.lotteworld.com/",
+    openId: "pop_lotte",
   },
   {
     tit: "연세소식",
     tag: "Responsive Web",
     year: "2024",
     img: Yonsei,
-    href: "https://news.yonsei.ac.kr/",
+    openId: "pop_yonsei",
   },
   {
-    tit: "동아 쏘시오홀딩스",
+    tit: "동아쏘시오홀딩스",
     tag: "Responsive Web",
     year: "2024",
     img: DongaSocio,
-    href: "https://www.donga.co.kr/main/main?lang=ko",
+    openId: "pop_donga",
   },
   {
     tit: "수석문화재단",
     tag: "Responsive Web",
     year: "2024",
     img: Suseok,
-    href: "https://foundation.donga.co.kr/main/main",
+    openId: "pop_suseok",
   },
   {
-    tit: "포스코FLOW 스마트 물류통합 플랫폼",
+    tit: "포스코FLOW 스마트물류전문포털",
     tag: "PC",
     year: "2023",
     img: Posco,
-    href: "https://smartportal.poscoflow.com/cpc01p-web-portal/cpc01p0100.html",
+    openId: "pop_posco",
   },
 ];
 
@@ -252,6 +268,12 @@ function Gate() {
         clickEvt={() => scrTo(0)}
         className={activeIndex === 4 && "active"}
       />
+      <POP_BCCARD />
+      <POP_LOTTE />
+      <POP_YONSEI />
+      <POP_DONGA />
+      <POP_SUSEOK />
+      <POP_POSCO />
     </>
   );
 }
