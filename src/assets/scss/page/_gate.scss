@@ -528,16 +528,7 @@
 
 .about-intro {
   display: flex;
-  align-items: flex-start;
-  gap: 0.4rem;
   padding: 6rem 0 0;
-
-  &__ico {
-    flex-shrink: 0;
-    width: 1.6rem;
-    height: 1.6rem;
-    margin-top: -0.6rem;
-  }
 
   &__txt {
     font-weight: 500;
@@ -568,11 +559,6 @@
   @include mix.respond-to("mobile") {
     padding: 4rem 0 0;
 
-    &__ico {
-      width: 1.2rem;
-      height: 1.2rem;
-      margin-top: -0.4rem;
-    }
     &__txt {
       font-size: 1.8rem;
     }
@@ -879,6 +865,10 @@
     }
     &__num {
       margin: 0 3rem 0 1rem;
+    }
+    // 로고와 이름은 서서히 바뀌게
+    &__box {
+      transition: opacity 0.3s ease;
     }
     &__img-cont {
       height: 3.8rem;

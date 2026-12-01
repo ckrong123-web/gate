@@ -25,9 +25,18 @@ const Skill = forwardRef((props, ref) => {
       {
         reduce: "(prefers-reduced-motion: reduce)",
         normal: "(prefers-reduced-motion: no-preference)",
+        mobile: "(max-width: 900px)",
       },
       (context) => {
-        const { reduce } = context.conditions;
+        const { reduce, mobile } = context.conditions;
+        // 모바일은 한 칸씩 끊기지 않고 스크롤을 따라 회전
+        const isFollow = mobile && !reduce;
+        const rotateTo =
+          isFollow &&
+          gsap.quickTo(listRef.current, "rotation", {
+            duration: 0.3,
+            ease: "power2.out",
+          });
 
         let lastStep = -1;
 
@@ -35,18 +44,34 @@ const Skill = forwardRef((props, ref) => {
           trigger: wrapRef.current,
           start: "top top",
           end: "bottom-=10% bottom",
+          // 중간에 멈추면 항목이 기울지 않게 가까운 칸에 맞춤
+          ...(isFollow && {
+            snap: {
+              snapTo: 1 / steps,
+              duration: { min: 0.2, max: 0.5 },
+              delay: 0.1,
+              ease: "power1.inOut",
+            },
+          }),
           onUpdate: (self) => {
-            const currentStep = Math.floor(self.progress * steps);
+            const position = self.progress * steps;
+            if (isFollow) rotateTo(-stepDeg * position);
+
+            const currentStep = isFollow
+              ? Math.round(position)
+              : Math.floor(position);
             // 단계가 바뀔 때만 트윈/상태 갱신 (스크롤마다 트윈이 쌓이는 문제 방지)
             if (currentStep === lastStep) return;
             lastStep = currentStep;
 
-            gsap.to(listRef.current, {
-              rotate: -stepDeg * currentStep,
-              duration: reduce ? 0 : 0.4,
-              ease: "power2.out",
-              overwrite: true,
-            });
+            if (!isFollow) {
+              gsap.to(listRef.current, {
+                rotate: -stepDeg * currentStep,
+                duration: reduce ? 0 : 0.4,
+                ease: "power2.out",
+                overwrite: true,
+              });
+            }
 
             setActive(currentStep);
           },
